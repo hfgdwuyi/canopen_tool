@@ -1,0 +1,1502 @@
+; This EDS file was created by the Industrial Communication Creator with CANopen feature V7.1.0.202207040752.
+; port GmbH Halle/Saale Germany, http://www.port.de, mailto: service@port.de
+
+[FileInfo]
+FileName=application.eds
+FileVersion=1
+FileRevision=0
+EDSVersion=4.0
+Description=CANopen device using port's CANopen library
+CreationTime=17:20PM
+CreationDate=11-24-2026
+CreatedBy=Viktor Timkov
+ModificationTime=17:20PM
+ModificationDate=11-24-2026
+ModifiedBy=Viktor Timkov
+
+[DeviceInfo]
+VendorName=Siemens Healthineers
+VendorNumber=0x500053
+ProductName=CANopen Device
+ProductNumber=0x0
+RevisionNumber=0x0
+OrderCode=
+BaudRate_10=0
+BaudRate_20=0
+BaudRate_50=0
+BaudRate_125=0
+BaudRate_250=0
+BaudRate_500=0
+BaudRate_800=0
+BaudRate_1000=0
+DynamicChannelsSupported=0
+GroupMessaging=0
+LSS_Supported=0
+Granularity=0
+SimpleBootUpSlave=1
+SimpleBootUpMaster=0
+NrOfRXPDO=2
+NrOfTXPDO=2
+
+[Comments]
+Lines=0
+
+[DummyUsage]
+Dummy0001=0
+Dummy0002=0
+Dummy0003=0
+Dummy0004=0
+Dummy0005=1
+Dummy0006=1
+Dummy0007=1
+
+[MandatoryObjects]
+SupportedObjects=3
+1=0x1000
+2=0x1001
+3=0x1018
+
+[OptionalObjects]
+SupportedObjects=24
+1=0x1002
+2=0x1003
+3=0x1005
+4=0x1006
+5=0x1008
+6=0x1009
+7=0x100A
+8=0x1010
+9=0x1011
+10=0x1014
+11=0x1015
+12=0x1017
+13=0x1400
+14=0x1401
+15=0x1600
+16=0x1601
+17=0x1800
+18=0x1801
+19=0x1A00
+20=0x1A01
+21=0x1F51
+22=0x6000
+23=0x6200
+24=0x6401
+
+[ManufacturerObjects]
+SupportedObjects=9
+1=0x2019
+2=0x2100
+3=0x2101
+4=0x2102
+5=0x5003
+6=0x5101
+7=0x5102
+8=0x5402
+9=0x5403
+
+[1000]
+ParameterName=Device Type
+ObjectType=0x07
+DataType=0x0007
+AccessType=ro
+DefaultValue=0x00000000
+PDOMapping=0
+
+[1001]
+ParameterName=Error Register
+ObjectType=0x07
+DataType=0x0005
+AccessType=ro
+PDOMapping=0
+
+[1002]
+ParameterName=Manufacturer Status Register
+ObjectType=0x07
+DataType=0x0007
+AccessType=ro
+PDOMapping=0
+
+[1003]
+SubNumber=11
+ParameterName=Pre-defined Error Field
+ObjectType=0x08
+
+[1003sub0]
+ParameterName=Number of Errors
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x00
+PDOMapping=0
+
+[1003sub1]
+ParameterName=Standard Error Field
+ObjectType=0x07
+DataType=0x0007
+AccessType=ro
+PDOMapping=0
+
+[1003sub2]
+ParameterName=Standard Error Field
+ObjectType=0x07
+DataType=0x0007
+AccessType=ro
+PDOMapping=0
+
+[1003sub3]
+ParameterName=Standard Error Field
+ObjectType=0x07
+DataType=0x0007
+AccessType=ro
+PDOMapping=0
+
+[1003sub4]
+ParameterName=Standard Error Field
+ObjectType=0x07
+DataType=0x0007
+AccessType=ro
+PDOMapping=0
+
+[1003sub5]
+ParameterName=Standard Error Field
+ObjectType=0x07
+DataType=0x0007
+AccessType=ro
+PDOMapping=0
+
+[1003sub6]
+ParameterName=Standard Error Field
+ObjectType=0x07
+DataType=0x0007
+AccessType=ro
+PDOMapping=0
+
+[1003sub7]
+ParameterName=Standard Error Field
+ObjectType=0x07
+DataType=0x0007
+AccessType=ro
+PDOMapping=0
+
+[1003sub8]
+ParameterName=Standard Error Field
+ObjectType=0x07
+DataType=0x0007
+AccessType=ro
+PDOMapping=0
+
+[1003sub9]
+ParameterName=Standard Error Field
+ObjectType=0x07
+DataType=0x0007
+AccessType=ro
+PDOMapping=0
+
+[1003subA]
+ParameterName=Standard Error Field
+ObjectType=0x07
+DataType=0x0007
+AccessType=ro
+PDOMapping=0
+
+[1005]
+ParameterName=COB-ID SYNC
+ObjectType=0x07
+DataType=0x0007
+AccessType=rw
+DefaultValue=0x00000080
+PDOMapping=0
+
+[1006]
+ParameterName=Communication Cycle Period
+ObjectType=0x07
+DataType=0x0007
+AccessType=rw
+DefaultValue=0x000F4240
+PDOMapping=0
+
+[1008]
+ParameterName=Manufacturer Device Name
+ObjectType=0x07
+DataType=0x0009
+AccessType=const
+DefaultValue=CanIO Extension
+PDOMapping=0
+
+[1009]
+ParameterName=Manufacturer Hardware Version
+ObjectType=0x07
+DataType=0x0009
+AccessType=const
+PDOMapping=0
+
+[100A]
+ParameterName=Manufacturer Software Version
+ObjectType=0x07
+DataType=0x0009
+AccessType=const
+PDOMapping=0
+
+[1010]
+SubNumber=3
+ParameterName=Store Parameter Field
+ObjectType=0x08
+
+[1010sub0]
+ParameterName=Highest sub-index supported
+ObjectType=0x07
+DataType=0x0005
+AccessType=const
+DefaultValue=0x02
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0x7F
+
+[1010sub1]
+ParameterName=Save Asset Parameters
+ObjectType=0x07
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+
+[1010sub2]
+ParameterName=Save CAN Configuration Parameters
+ObjectType=0x07
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+
+[1011]
+SubNumber=5
+ParameterName=Restore Default Parameters
+ObjectType=0x08
+
+[1011sub0]
+ParameterName=Highest sub-index supported
+ObjectType=0x07
+DataType=0x0005
+AccessType=const
+DefaultValue=0x04
+PDOMapping=0
+
+[1011sub1]
+ParameterName=Restore all Default Parameters
+ObjectType=0x07
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+ObjFlags=0x00000001
+
+[1011sub2]
+ParameterName=Restore Communication Default Parameters
+ObjectType=0x07
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+ObjFlags=0x00000001
+
+[1011sub3]
+ParameterName=Restore Application Default Parameters
+ObjectType=0x07
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+ObjFlags=0x00000001
+
+[1011sub4]
+ParameterName=Restore Asset Data Default Parameters
+ObjectType=0x07
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+ObjFlags=0x00000001
+
+[1014]
+ParameterName=COB-ID EMCY
+ObjectType=0x07
+DataType=0x0007
+AccessType=ro
+DefaultValue=$NODEID+0x00000080
+PDOMapping=0
+
+[1015]
+ParameterName=Inhibit Time Emergency
+ObjectType=0x07
+DataType=0x0006
+AccessType=rw
+DefaultValue=0x0000
+PDOMapping=0
+
+[1017]
+ParameterName=Producer Heartbeat Time
+ObjectType=0x07
+DataType=0x0006
+AccessType=rw
+DefaultValue=0x07D0
+PDOMapping=0
+
+[1018]
+SubNumber=5
+ParameterName=Identity Object
+ObjectType=0x09
+
+[1018sub0]
+ParameterName=number of entries
+ObjectType=0x07
+DataType=0x0005
+AccessType=ro
+DefaultValue=0x04
+PDOMapping=0
+LowLimit=0x01
+HighLimit=0x04
+
+[1018sub1]
+ParameterName=Vendor Id
+ObjectType=0x07
+DataType=0x0007
+AccessType=ro
+DefaultValue=0x00500053
+PDOMapping=0
+
+[1018sub2]
+ParameterName=Product Code
+ObjectType=0x07
+DataType=0x0007
+AccessType=ro
+DefaultValue=0x00000000
+PDOMapping=0
+
+[1018sub3]
+ParameterName=Revision number
+ObjectType=0x07
+DataType=0x0007
+AccessType=ro
+PDOMapping=0
+
+[1018sub4]
+ParameterName=Serial number
+ObjectType=0x07
+DataType=0x0007
+AccessType=ro
+PDOMapping=0
+
+[1400]
+SubNumber=3
+ParameterName=Receive PDO Communication Parameter 1
+ObjectType=0x09
+
+[1400sub0]
+ParameterName=Highest sub-index supported
+ObjectType=0x07
+DataType=0x0005
+AccessType=const
+DefaultValue=0x02
+PDOMapping=0
+LowLimit=0x02
+HighLimit=0x05
+
+[1400sub1]
+ParameterName=COB-ID
+ObjectType=0x07
+DataType=0x0007
+AccessType=rw
+DefaultValue=$NODEID+0x00000200
+PDOMapping=0
+LowLimit=0x00000080
+HighLimit=0xFFFFFFFF
+
+[1400sub2]
+ParameterName=Transmission Type
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0xFF
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[1401]
+SubNumber=3
+ParameterName=Receive PDO Communication Parameter 2
+ObjectType=0x09
+
+[1401sub0]
+ParameterName=Highest sub-index supported
+ObjectType=0x07
+DataType=0x0005
+AccessType=const
+DefaultValue=0x02
+PDOMapping=0
+LowLimit=0x02
+HighLimit=0x05
+
+[1401sub1]
+ParameterName=COB-ID
+ObjectType=0x07
+DataType=0x0007
+AccessType=rw
+DefaultValue=$NODEID+0x00000300
+PDOMapping=0
+LowLimit=0x00000080
+HighLimit=0xFFFFFFFF
+
+[1401sub2]
+ParameterName=Transmission Type
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0xFF
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[1600]
+SubNumber=4
+ParameterName=Receive PDO Mapping Parameter 1
+ObjectType=0x09
+
+[1600sub0]
+ParameterName=Number of mapped objects
+ObjectType=0x07
+DataType=0x0005
+AccessType=const
+DefaultValue=0x03
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[1600sub1]
+ParameterName=Mapping Entry 1
+ObjectType=0x07
+DataType=0x0007
+AccessType=const
+DefaultValue=0x62000108
+PDOMapping=0
+LowLimit=0x00000000
+HighLimit=0xFFFFFFFF
+
+[1600sub2]
+ParameterName=Mapping Entry 2
+ObjectType=0x07
+DataType=0x0007
+AccessType=const
+DefaultValue=0x62000208
+PDOMapping=0
+LowLimit=0x00000000
+HighLimit=0xFFFFFFFF
+
+[1600sub3]
+ParameterName=Mapping Entry 3
+ObjectType=0x07
+DataType=0x0007
+AccessType=const
+DefaultValue=0x62000308
+PDOMapping=0
+LowLimit=0x00000000
+HighLimit=0xFFFFFFFF
+
+[1601]
+SubNumber=5
+ParameterName=Receive PDO Mapping Parameter 2
+ObjectType=0x09
+
+[1601sub0]
+ParameterName=Number of mapped objects
+ObjectType=0x07
+DataType=0x0005
+AccessType=const
+DefaultValue=0x04
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[1601sub1]
+ParameterName=Mapping Entry 1
+ObjectType=0x07
+DataType=0x0007
+AccessType=const
+DefaultValue=0x54030108
+PDOMapping=0
+LowLimit=0x00000000
+HighLimit=0xFFFFFFFF
+
+[1601sub2]
+ParameterName=Mapping Entry 2
+ObjectType=0x07
+DataType=0x0007
+AccessType=const
+DefaultValue=0x54030208
+PDOMapping=0
+LowLimit=0x00000000
+HighLimit=0xFFFFFFFF
+
+[1601sub3]
+ParameterName=Mapping Entry 3
+ObjectType=0x07
+DataType=0x0007
+AccessType=const
+DefaultValue=0x54030308
+PDOMapping=0
+LowLimit=0x00000000
+HighLimit=0xFFFFFFFF
+
+[1601sub4]
+ParameterName=Mapping Entry 4
+ObjectType=0x07
+DataType=0x0007
+AccessType=const
+DefaultValue=0x54030408
+PDOMapping=0
+LowLimit=0x00000000
+HighLimit=0xFFFFFFFF
+
+[1800]
+SubNumber=6
+ParameterName=Transmit PDO Communication Parameter 1
+ObjectType=0x09
+
+[1800sub0]
+ParameterName=Highest sub-index supported
+ObjectType=0x07
+DataType=0x0005
+AccessType=const
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x02
+HighLimit=0x06
+
+[1800sub1]
+ParameterName=COB-ID
+ObjectType=0x07
+DataType=0x0007
+AccessType=rw
+DefaultValue=$NODEID+0x00000180
+PDOMapping=0
+LowLimit=0x00000080
+HighLimit=0xFFFFFFFF
+
+[1800sub2]
+ParameterName=Transmission Type
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0xFE
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[1800sub3]
+ParameterName=Inhibit Time
+ObjectType=0x07
+DataType=0x0006
+AccessType=rw
+DefaultValue=0x0000
+PDOMapping=0
+LowLimit=0x0000
+HighLimit=0xFFFF
+
+[1800sub4]
+ParameterName=Compatibility Entry
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x00
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[1800sub5]
+ParameterName=Event Timer
+ObjectType=0x07
+DataType=0x0006
+AccessType=rw
+DefaultValue=0x0000
+PDOMapping=0
+LowLimit=0x0000
+HighLimit=0xFFFF
+
+[1801]
+SubNumber=6
+ParameterName=Transmit PDO Communication Parameter 2
+ObjectType=0x09
+
+[1801sub0]
+ParameterName=Highest sub-index supported
+ObjectType=0x07
+DataType=0x0005
+AccessType=const
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x02
+HighLimit=0x06
+
+[1801sub1]
+ParameterName=COB-ID
+ObjectType=0x07
+DataType=0x0007
+AccessType=rw
+DefaultValue=$NODEID+0x00000280
+PDOMapping=0
+LowLimit=0x00000080
+HighLimit=0xFFFFFFFF
+
+[1801sub2]
+ParameterName=Transmission Type
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0xFE
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[1801sub3]
+ParameterName=Inhibit Time
+ObjectType=0x07
+DataType=0x0006
+AccessType=rw
+DefaultValue=0x0064
+PDOMapping=0
+LowLimit=0x0000
+HighLimit=0xFFFF
+
+[1801sub4]
+ParameterName=Compatibility Entry
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x00
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[1801sub5]
+ParameterName=Event Timer
+ObjectType=0x07
+DataType=0x0006
+AccessType=rw
+DefaultValue=0x0000
+PDOMapping=0
+LowLimit=0x0000
+HighLimit=0xFFFF
+
+[1A00]
+SubNumber=5
+ParameterName=Transmit PDO Mapping Parameter 1
+ObjectType=0x09
+
+[1A00sub0]
+ParameterName=Number of mapped objects
+ObjectType=0x07
+DataType=0x0005
+AccessType=const
+DefaultValue=0x04
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[1A00sub1]
+ParameterName=Mapping Entry 1
+ObjectType=0x07
+DataType=0x0007
+AccessType=const
+DefaultValue=0x60000108
+PDOMapping=0
+LowLimit=0x00000000
+HighLimit=0xFFFFFFFF
+
+[1A00sub2]
+ParameterName=Mapping Entry 2
+ObjectType=0x07
+DataType=0x0007
+AccessType=const
+DefaultValue=0x60000208
+PDOMapping=0
+LowLimit=0x00000000
+HighLimit=0xFFFFFFFF
+
+[1A00sub3]
+ParameterName=Mapping Entry 3
+ObjectType=0x07
+DataType=0x0007
+AccessType=const
+DefaultValue=0x60000308
+PDOMapping=0
+LowLimit=0x00000000
+HighLimit=0xFFFFFFFF
+
+[1A00sub4]
+ParameterName=Mapping Entry 4
+ObjectType=0x07
+DataType=0x0007
+AccessType=const
+DefaultValue=0x60000408
+PDOMapping=0
+LowLimit=0x00000000
+HighLimit=0xFFFFFFFF
+
+[1A01]
+SubNumber=2
+ParameterName=Transmit PDO Mapping Parameter 2
+ObjectType=0x09
+
+[1A01sub0]
+ParameterName=Number of mapped objects
+ObjectType=0x07
+DataType=0x0005
+AccessType=const
+DefaultValue=0x01
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[1A01sub1]
+ParameterName=Mapping Entry 1
+ObjectType=0x07
+DataType=0x0007
+AccessType=const
+DefaultValue=0x64010110
+PDOMapping=0
+LowLimit=0x00000000
+HighLimit=0xFFFFFFFF
+
+[1F51]
+SubNumber=2
+ParameterName=Program Control
+ObjectType=0x08
+
+[1F51sub0]
+ParameterName=Highest Sub-index Supported
+ObjectType=0x07
+DataType=0x0005
+AccessType=const
+DefaultValue=0x01
+PDOMapping=0
+LowLimit=0x01
+HighLimit=0xFF
+
+[1F51sub1]
+ParameterName=Program Control 1
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[2019]
+SubNumber=4
+ParameterName=ManufacturerComponent
+ObjectType=0x08
+
+[2019sub0]
+ParameterName=Highest sub-index supported
+ObjectType=0x07
+DataType=0x0005
+AccessType=const
+DefaultValue=0x03
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[2019sub1]
+ParameterName=Part number Component
+ObjectType=0x07
+DataType=0x0007
+AccessType=ro
+DefaultValue=0x00000000
+PDOMapping=0
+LowLimit=0x00000000
+HighLimit=0xFFFFFFFF
+
+[2019sub2]
+ParameterName=Revision Component
+ObjectType=0x07
+DataType=0x0007
+AccessType=ro
+DefaultValue=0x00000000
+PDOMapping=0
+LowLimit=0x00000000
+HighLimit=0xFFFFFFFF
+
+[2019sub3]
+ParameterName=Serial number Component
+ObjectType=0x07
+DataType=0x0007
+AccessType=ro
+DefaultValue=0x00000000
+PDOMapping=0
+LowLimit=0x00000000
+HighLimit=0xFFFFFFFF
+
+[2100]
+ParameterName=CAN Configuration
+ObjectType=0x07
+DataType=0x0005
+AccessType=ro
+DefaultValue=0x00
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[2101]
+SubNumber=4
+ParameterName=Node IDs Table
+ObjectType=0x08
+
+[2101sub0]
+ParameterName=Highest sub-index supported
+ObjectType=0x07
+DataType=0x0005
+AccessType=const
+DefaultValue=0x03
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[2101sub1]
+ParameterName=Node ID 1
+ObjectType=0x07
+DataType=0x0005
+AccessType=ro
+DefaultValue=0x34
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[2101sub2]
+ParameterName=Node ID 2
+ObjectType=0x07
+DataType=0x0005
+AccessType=ro
+DefaultValue=0x34
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[2101sub3]
+ParameterName=Node ID 3
+ObjectType=0x07
+DataType=0x0005
+AccessType=ro
+DefaultValue=0x34
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[2102]
+SubNumber=4
+ParameterName=Baudrates Table
+ObjectType=0x08
+
+[2102sub0]
+ParameterName=Highest sub-index supported
+ObjectType=0x07
+DataType=0x0005
+AccessType=const
+DefaultValue=0x03
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[2102sub1]
+ParameterName=Baudrate 1
+ObjectType=0x07
+DataType=0x0006
+AccessType=ro
+DefaultValue=0x01F4
+PDOMapping=0
+LowLimit=0x0000
+HighLimit=0xFFFF
+
+[2102sub2]
+ParameterName=Baudrate 2
+ObjectType=0x07
+DataType=0x0006
+AccessType=ro
+DefaultValue=0x01F4
+PDOMapping=0
+LowLimit=0x0000
+HighLimit=0xFFFF
+
+[2102sub3]
+ParameterName=Baudrate 3
+ObjectType=0x07
+DataType=0x0006
+AccessType=ro
+DefaultValue=0x01F4
+PDOMapping=0
+LowLimit=0x0000
+HighLimit=0xFFFF
+
+[5003]
+SubNumber=33
+ParameterName=DI Filter Time
+ObjectType=0x08
+
+[5003sub0]
+ParameterName=Highest sub-index supported
+ObjectType=0x07
+DataType=0x0005
+AccessType=const
+DefaultValue=0x20
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003sub1]
+ParameterName=DI Filter Time 1
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003sub2]
+ParameterName=DI Filter Time 2
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003sub3]
+ParameterName=DI Filter Time 3
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003sub4]
+ParameterName=DI Filter Time 4
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003sub5]
+ParameterName=DI Filter Time 5
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003sub6]
+ParameterName=DI Filter Time 6
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003sub7]
+ParameterName=DI Filter Time 7
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003sub8]
+ParameterName=DI Filter Time 8
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003sub9]
+ParameterName=DI Filter Time 9
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003subA]
+ParameterName=DI Filter Time 10
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003subB]
+ParameterName=DI Filter Time 11
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003subC]
+ParameterName=DI Filter Time 12
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003subD]
+ParameterName=DI Filter Time 13
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003subE]
+ParameterName=DI Filter Time 14
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003subF]
+ParameterName=DI Filter Time 15
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003sub10]
+ParameterName=DI Filter Time 16
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003sub11]
+ParameterName=DI Filter Time 17
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003sub12]
+ParameterName=DI Filter Time 18
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003sub13]
+ParameterName=DI Filter Time 19
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003sub14]
+ParameterName=DI Filter Time 20
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003sub15]
+ParameterName=DI Filter Time 21
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003sub16]
+ParameterName=DI Filter Time 22
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003sub17]
+ParameterName=DI Filter Time 23
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003sub18]
+ParameterName=DI Filter Time 24
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003sub19]
+ParameterName=DI Filter Time 25
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003sub1A]
+ParameterName=DI Filter Time 26
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003sub1B]
+ParameterName=DI Filter Time 27
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003sub1C]
+ParameterName=DI Filter Time 28
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003sub1D]
+ParameterName=DI Filter Time 29
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003sub1E]
+ParameterName=DI Filter Time 30
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003sub1F]
+ParameterName=DI Filter Time 31
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5003sub20]
+ParameterName=DI Filter Time 32
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x05
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5101]
+ParameterName=Temperature Sensor configuration
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x00
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5102]
+SubNumber=3
+ParameterName=Temperature Sensor limits
+ObjectType=0x08
+
+[5102sub0]
+ParameterName=Highest sub-index supported
+ObjectType=0x07
+DataType=0x0005
+AccessType=const
+DefaultValue=0x02
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5102sub1]
+ParameterName=Limit – High
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x50
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0x64
+
+[5102sub2]
+ParameterName=Limit – Low
+ObjectType=0x07
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x4B
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0x64
+
+[5402]
+ParameterName=PWM Carrier Frequency
+ObjectType=0x07
+DataType=0x0007
+AccessType=rw
+DefaultValue=0x00005DC0
+PDOMapping=0
+LowLimit=0x000003E8
+HighLimit=0x00007530
+
+[5403]
+SubNumber=5
+ParameterName=PWM Duty Cycle
+ObjectType=0x08
+
+[5403sub0]
+ParameterName=Highest sub-index supported
+ObjectType=0x07
+DataType=0x0005
+AccessType=const
+DefaultValue=0x04
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[5403sub1]
+ParameterName=PWM Duty Cycle E-Break1
+ObjectType=0x07
+DataType=0x0005
+AccessType=rww
+DefaultValue=0x00
+PDOMapping=1
+LowLimit=0x00
+HighLimit=0x64
+
+[5403sub2]
+ParameterName=PWM Duty Cycle E-Break2
+ObjectType=0x07
+DataType=0x0005
+AccessType=rww
+DefaultValue=0x00
+PDOMapping=1
+LowLimit=0x00
+HighLimit=0x64
+
+[5403sub3]
+ParameterName=PWM Duty Cycle E-Break3
+ObjectType=0x07
+DataType=0x0005
+AccessType=rww
+DefaultValue=0x00
+PDOMapping=1
+LowLimit=0x00
+HighLimit=0x64
+
+[5403sub4]
+ParameterName=PWM Duty Cycle E-Break4
+ObjectType=0x07
+DataType=0x0005
+AccessType=rww
+DefaultValue=0x00
+PDOMapping=1
+LowLimit=0x00
+HighLimit=0x64
+
+[6000]
+SubNumber=5
+ParameterName=DI Read 8-bit
+ObjectType=0x08
+
+[6000sub0]
+ParameterName=Highest sub-index supported
+ObjectType=0x07
+DataType=0x0005
+AccessType=const
+DefaultValue=0x04
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[6000sub1]
+ParameterName=Read Intput Byte 0
+ObjectType=0x07
+DataType=0x0005
+AccessType=ro
+DefaultValue=0x00
+PDOMapping=1
+LowLimit=0x00
+HighLimit=0xFF
+
+[6000sub2]
+ParameterName=Read Intput Byte 1
+ObjectType=0x07
+DataType=0x0005
+AccessType=ro
+DefaultValue=0x00
+PDOMapping=1
+LowLimit=0x00
+HighLimit=0xFF
+
+[6000sub3]
+ParameterName=Read Intput Byte 2
+ObjectType=0x07
+DataType=0x0005
+AccessType=ro
+DefaultValue=0x00
+PDOMapping=1
+LowLimit=0x00
+HighLimit=0xFF
+
+[6000sub4]
+ParameterName=Read Intput Byte 3
+ObjectType=0x07
+DataType=0x0005
+AccessType=ro
+DefaultValue=0x00
+PDOMapping=1
+LowLimit=0x00
+HighLimit=0xFF
+
+[6200]
+SubNumber=4
+ParameterName=DO Write 8-bit
+ObjectType=0x08
+
+[6200sub0]
+ParameterName=Highest sub-index supported
+ObjectType=0x07
+DataType=0x0005
+AccessType=const
+DefaultValue=0x03
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[6200sub1]
+ParameterName=Write Ontput Byte 0
+ObjectType=0x07
+DataType=0x0005
+AccessType=rww
+DefaultValue=0x00
+PDOMapping=1
+LowLimit=0x00
+HighLimit=0xFF
+
+[6200sub2]
+ParameterName=Write Ontput Byte 1
+ObjectType=0x07
+DataType=0x0005
+AccessType=rww
+DefaultValue=0x00
+PDOMapping=1
+LowLimit=0x00
+HighLimit=0xFF
+
+[6200sub3]
+ParameterName=Write Ontput Byte 2
+ObjectType=0x07
+DataType=0x0005
+AccessType=rww
+DefaultValue=0x00
+PDOMapping=1
+LowLimit=0x00
+HighLimit=0xFF
+
+[6401]
+SubNumber=2
+ParameterName=Analog Read 16-bit
+ObjectType=0x08
+
+[6401sub0]
+ParameterName=Highest sub-index supported
+ObjectType=0x07
+DataType=0x0005
+AccessType=const
+DefaultValue=0x01
+PDOMapping=0
+LowLimit=0x00
+HighLimit=0xFF
+
+[6401sub1]
+ParameterName=InternalTemperature
+ObjectType=0x07
+DataType=0x0003
+AccessType=ro
+DefaultValue=0x0000
+PDOMapping=1
+LowLimit=0x0000
+HighLimit=0x0064
+
