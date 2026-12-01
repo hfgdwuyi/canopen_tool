@@ -17,7 +17,7 @@ from canopen.sdo.exceptions import SdoAbortedError
 LOGGER = logging.getLogger("canopen_update")
 APP_MARKER = "APPLICATION"
 BOOT_MARKER = "BOOTLOADER"
-EXPECTED_APP_VERSION = "0.1.1"
+EXPECTED_APP_VERSION = "0.1.2"
 EXPECTED_BOOT_VERSION = "2.0.0"
 NODE_ID = 0x34
 CAN_CHANNEL = 0
@@ -63,7 +63,7 @@ def setup_logging():
     handler = logging.StreamHandler(sys.stdout)
     handler.addFilter(RunnerOnlyFilter())
     logging.basicConfig(
-        level=logging.WARNING,
+        level=logging.CRITICAL + 1,
         format="%(asctime)s %(levelname)-7s %(message)s",
         datefmt="%H:%M:%S",
         handlers=[handler],
@@ -448,6 +448,99 @@ def verify_bad_application_crc(network, node, uart_capture, results):
     return network, node
 
 
+def verify_eeprom_assert_error(network, node, uart_capture, results, error_image, recovery_image):
+    """Install the EEPROM-error Application, trigger 0x1010:01, then restore the normal image."""
+    failures = []
+    error_image_attempted = False
+    LOGGER.warning(
+        "EEPROM test replaces the stored Application temporarily; the normal recovery image "
+        "will be uploaded afterward."
+    )
+
+    try:
+        network, node = ensure_bootloader(network, node)
+        if uart_capture is not None:
+            uart_capture.clear()
+
+        # Set before transfer: a failed/partial transfer still requires recovery.
+        error_image_attempted = True
+        transfer_image(node, "segmented", error_image.stat().st_size, error_image)
+        LOGGER.info("EEPROM-error Application upload complete")
+
+        network, node, version = switch_mode(
+            network,
+            node,
+            COMMAND_APPLICATION,
+            "Application",
+        )
+        LOGGER.info("EEPROM-error Application active | %s", version)
+
+        if uart_capture is None:
+            failures.append("Debug UART capture is required for the EEPROM assertion test")
+        else:
+            uart_capture.clear()
+
+        try:
+            node.sdo.download(EEPROM_SAVE_INDEX, EEPROM_SAVE_SUBINDEX, b"save")
+        except SdoAbortedError as exc:
+            if exc.code == EEPROM_WRITE_ABORT_CODE:
+                results["eeprom_sdo"] = True
+                LOGGER.info("EEPROM save rejected | SDO abort 0x%08X", exc.code)
+            else:
+                failures.append(
+                    f"Expected EEPROM SDO abort 0x{EEPROM_WRITE_ABORT_CODE:08X}, "
+                    f"got 0x{exc.code:08X}"
+                )
+        except Exception as exc:
+            failures.append(f"EEPROM save did not return the expected SDO abort: {exc}")
+        else:
+            failures.append("EEPROM save unexpectedly succeeded; no fault was reported by SDO")
+
+        if uart_capture is not None:
+            has_diagnostic, uart_text = uart_capture.wait_for_pattern(
+                UART_EEPROM_DIAGNOSTIC_RE,
+                EEPROM_TEST_TIMEOUT_S,
+            )
+            uart_lines = [line.strip() for line in uart_text.splitlines() if line.strip()]
+            if uart_lines:
+                LOGGER.info("Debug UART output during EEPROM test:")
+                for line in uart_lines[-30:]:
+                    LOGGER.info("  UART | %s", line)
+            if has_diagnostic:
+                results["eeprom_uart"] = True
+                LOGGER.info("EEPROM/assert diagnostic found on Debug UART")
+            else:
+                excerpt = " ".join(uart_text.split())[-300:] or "<no UART output captured>"
+                failures.append(f"No EEPROM/assert diagnostic on Debug UART: {excerpt}")
+    except Exception as exc:
+        failures.append(str(exc))
+    finally:
+        if error_image_attempted:
+            try:
+                LOGGER.info("Restoring normal Application image")
+                network, node = reconnect_and_ensure_bootloader(network, node)
+                transfer_image(
+                    node,
+                    "segmented",
+                    recovery_image.stat().st_size,
+                    recovery_image,
+                )
+                network, node = launch_and_verify(
+                    network,
+                    node,
+                    "segmented",
+                    uart_capture=uart_capture,
+                )
+                results["restored"] = True
+                LOGGER.info("Normal Application image restored")
+            except Exception as exc:
+                failures.append(f"Could not restore the normal Application image: {exc}")
+
+    if failures:
+        raise RuntimeError("EEPROM assertion test failed: " + "; ".join(failures))
+    return network, node
+
+
 def select_workflow(requested_choice):
     if requested_choice is not None:
         return requested_choice
@@ -479,20 +572,24 @@ def main():
         choice = select_workflow(args.choice)
     except (EOFError, ValueError) as exc:
         LOGGER.error("[FAIL] %s", exc)
+        print("Workflow selection: FAIL")
         return 1
 
     LOGGER.info("Selected workflow: %s", WORKFLOWS[choice])
     if not BOOTLOADER_EDS_PATH.is_file():
         LOGGER.error("[FAIL] Bootloader EDS not found: %s", BOOTLOADER_EDS_PATH)
+        print(f"{WORKFLOWS[choice]}: FAIL")
         return 1
 
     if choice in {"1", "2", "3"}:
         if not ARTIFACT_PATH.is_file():
             LOGGER.error("[FAIL] Application binary not found: %s", ARTIFACT_PATH)
+            print(f"{WORKFLOWS[choice]}: FAIL")
             return 1
         image_size = ARTIFACT_PATH.stat().st_size
         if image_size <= 0:
             LOGGER.error("[FAIL] Application binary is empty")
+            print(f"{WORKFLOWS[choice]}: FAIL")
             return 1
 
     network = None
@@ -547,17 +644,7 @@ def main():
             except Exception:
                 pass
 
-    LOGGER.info("[SUMMARY] %s: %s", WORKFLOWS[choice], "PASS" if success else "FAIL")
-    if choice == "3":
-        LOGGER.info(
-            "CRC verification | SDO rejected: %s | EMCY 0x%04X: %s | Bootloader stayed active: %s | UART diagnostic: %s | Valid app restored: %s",
-            "YES" if results["crc_rejected"] else "NO",
-            APP_CRC_EMCY_CODE,
-            "YES" if results["crc_emcy"] else "NO",
-            "YES" if results["crc_app_rejected"] else "NO",
-            "YES" if results["crc_uart"] else "NO",
-            "YES" if results["restored"] else "NO",
-        )
+    print(f"{WORKFLOWS[choice]}: {'PASS' if success else 'FAIL'}")
     return 0 if success else 1
 
 
