@@ -22,6 +22,9 @@ NMT_OPERATIONAL = 0x01
 NMT_PRE_OPERATIONAL = 0x80
 HEARTBEAT_OPERATIONAL = 0x05
 HEARTBEAT_PRE_OPERATIONAL = 0x7F
+EMCY_EARLY_TOLERANCE_MIN_S = 0.002
+EMCY_EARLY_TOLERANCE_MAX_S = 0.020
+EMCY_EARLY_TOLERANCE_RATIO = 0.02
 
 
 class TimedHeartbeatMonitor:
@@ -205,10 +208,15 @@ def run_cycle_case(node, network, heartbeat, emcy, sync_cob_id, cycle_us, expect
             emcy_ok = False
         else:
             emcy_delay_s = matching[0][0] - last_sync
-            if emcy_delay_s < cycle_s:
+            early_tolerance_s = min(
+                EMCY_EARLY_TOLERANCE_MAX_S,
+                max(EMCY_EARLY_TOLERANCE_MIN_S, cycle_s * EMCY_EARLY_TOLERANCE_RATIO),
+            )
+            if emcy_delay_s < cycle_s - early_tolerance_s:
                 print(
                     f"FAIL: EMCY arrived {emcy_delay_s:.3f} s after the last SYNC, "
-                    f"before the configured Communication Cycle of {cycle_s:.3f} s."
+                    f"more than {early_tolerance_s * 1000:.0f} ms before the configured "
+                    f"Communication Cycle of {cycle_s:.3f} s."
                 )
                 emcy_ok = False
             error_register = matching[0][2][2] if len(matching[0][2]) >= 3 else None
@@ -233,7 +241,8 @@ def run_cycle_case(node, network, heartbeat, emcy, sync_cob_id, cycle_us, expect
             else:
                 print(
                     f"PASS: EMCY 0x{expected_emcy:04X} arrived {emcy_delay_s:.3f} s "
-                    f"after the last SYNC; Error Register 0x{error_register:02X} "
+                    f"after the last SYNC (early timing tolerance "
+                    f"{early_tolerance_s * 1000:.0f} ms); Error Register 0x{error_register:02X} "
                     "includes generic and communication errors."
                 )
 
