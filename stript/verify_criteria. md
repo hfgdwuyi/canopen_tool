@@ -1,0 +1,97 @@
+1. CanIO_SW_Bootloader_selftest 
+Verification: Test 
+• RAM errors must be injected during self-test, and expected reaction must be 
+confirmed 
+• Flash error must be injected into Bootloader section of the flash during self-test, and 
+expected reaction must be confirmed 
+• RAM and Flash tests shall be executed separately, confirming correctness of 
+independent reaction in each separate case. 
+Acceptance Criteria:  
+• On error detected device goes into endless waiting cycle, blinking by System Error 
+LED 
+• Successfully passed both tests leads to continuing boot process
+
+2.CanIO_SW_Bootloader_check_and_run_application
+Verification: Test. Target is to verify Bootloader in following situations: 
+• No Application is found in the flash memory 
+• Application was found, but is corrupted 
+Acceptance Criteria:  
+• If NO Application was found – the Bootloader reports ‘no application error’ in EMCY 
+message and in Debug UART terminal, and remains active and ready for receiving 
+new Application 
+• If Corrupted Application was found – the Bootloader reports ‘application CRC error’ 
+in EMCY message and in Debug UART terminal, and remains active and ready for 
+receiving new Application 
+• Successfully passed tests lead to continuing the boot process. 
+
+CanIO_SW_Bootloader_download_and_store_application
+Verification: Test. It shall be verified that: 
+• Downloading of Application is possible in both – Block and Segmented Transfer mode 
+• Detection of Application with wrong CRC is reported via proper EMCY and Debug 
+UART info, broken Application can’t be run 
+• It is possible to switch between Application and Bootloader 
+Acceptance criteria:  
+• Both Transfer modes are supported, progress is reported via Debug UART 
+• Switching between Application and Bootloader goes without errors or hangups 
+• Broken Application is reported via Debug UART and EMCY and Bootloader 
+remained active waiting for new updates 
+
+CanIO_SW_Bootloader_store_MFD
+Verification: Test. Target is to verify following: 
+• It is possible to rewrite all objects which are available for read-write via Bootloader 
+• It is possible to read all objects which are available for read-only via Application 
+• Application cannot rewrite any of the Asset data 
+• Errors during EEPROM operations are reported via Debug UART and via SDO 
+abort code which shall be documented 
+Acceptance criteria understood from the Test Targets. 
+
+CanIO_SW_Object_Dictionary
+Verification: Inspection of eds files. Test Automation (parser script) is recommended. It 
+shall be inspected separately for Application and Bootloader: 
+- presence of described object in eds file 
+o Name 
+o DataType 
+o AccessType (RO, RW) 
+o Default Value (if stated in requirements) 
+o PDOMapping flag (for objects mapped in PDOs) 
+Acceptance Criteria: Object in eds file has correct definitions.
+
+CanIO_SW_receive_PDO
+Verification and Acceptance Criteria: Test. Target of the verification: 
+• Supported RPDOs are received and data are immediately assigned to the mapped 
+objects. All RPDOs and all mapped objects shall be tested. 
+
+CanIO_SW_transmit_PDOs
+Verification and Acceptance Criteria: Test. Targets of the verification are 
+• TPDOs are not sent automatically with the default communication parameters 
+• TPDOs are sent automatically in response to the predefined amount of SYNC events 
+from the external SW. Each TPDOs shall be verified with multiple different 
+Transmission Types from the range 1 ~ 240. 
+
+CanIO_SW_transmit_PDO1
+Verification and Acceptance Criteria: Test: TPDO1 shall be sent automatically in case of 
+any mapped object is changed. 
+
+CanIO_SW_NMT_states 
+Verification: Test. Target is to check transitions between all NMT states after receiving 
+NMT commands from the external SW over CANopen. Procedure and Acceptance Criteria 
+can be derived from [4] directly. 
+
+CanIO_SW_NMT_heartbeats 
+Verification: Test. Target is to check support of NMT Heartbeat protocol with object 0x1017 
+configured from external SW over CANopen. Multiple different time periods shall be verified, 
+test automation is advised. Both – Bootloader and Application shall be tested. Procedure 
+and Acceptance Criteria can be derived from [4] directly.
+
+CanIO_SW_connection_lost 
+Verification and Acceptance Criteria: Test. 
+Being in OPERATIONAL state – if Communication Cycle Timeout between 2 consecutive 
+SYNC objects was exceeded the SW switches to PRE_OPERATIONAL state automatically. 
+Different Communication Cycle values shall be verified with changing it via object 0x1006 
+from the external SW. 
+
+CanIO_SW_Debug_UART_interface 
+Acceptance criteria: 
+• Debug information is readable, appears with no visual ‘garbage’ in the terminal 
+• Debug output does not block or delay application execution, even if the Debug UART 
+is busy or not serviced by the user 
