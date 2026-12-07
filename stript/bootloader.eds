@@ -7,11 +7,11 @@ FileVersion=1
 FileRevision=0
 EDSVersion=4.0
 Description=CANopen device using port's CANopen library
-CreationTime=17:18PM
-CreationDate=11-24-2026
+CreationTime=14:17PM
+CreationDate=12-07-2026
 CreatedBy=Viktor Timkov
-ModificationTime=17:18PM
-ModificationDate=11-24-2026
+ModificationTime=14:17PM
+ModificationDate=12-07-2026
 ModifiedBy=Viktor Timkov
 
 [DeviceInfo]
@@ -57,18 +57,16 @@ SupportedObjects=3
 3=0x1018
 
 [OptionalObjects]
-SupportedObjects=11
-1=0x1002
-2=0x1008
-3=0x1009
-4=0x100A
-5=0x1010
-6=0x1011
-7=0x1014
-8=0x1015
-9=0x1017
-10=0x1F50
-11=0x1F51
+SupportedObjects=9
+1=0x1008
+2=0x1009
+3=0x100A
+4=0x1010
+5=0x1014
+6=0x1015
+7=0x1017
+8=0x1F50
+9=0x1F51
 
 [ManufacturerObjects]
 SupportedObjects=7
@@ -92,13 +90,6 @@ PDOMapping=0
 ParameterName=Error Register
 ObjectType=0x07
 DataType=0x0005
-AccessType=ro
-PDOMapping=0
-
-[1002]
-ParameterName=Manufacturer Status Register
-ObjectType=0x07
-DataType=0x0007
 AccessType=ro
 PDOMapping=0
 
@@ -152,51 +143,6 @@ ObjectType=0x07
 DataType=0x0007
 AccessType=rw
 PDOMapping=0
-
-[1011]
-SubNumber=5
-ParameterName=Restore Default Parameters
-ObjectType=0x08
-
-[1011sub0]
-ParameterName=Highest sub-index supported
-ObjectType=0x07
-DataType=0x0005
-AccessType=const
-DefaultValue=0x04
-PDOMapping=0
-
-[1011sub1]
-ParameterName=Restore all Default Parameters
-ObjectType=0x07
-DataType=0x0007
-AccessType=rw
-PDOMapping=0
-ObjFlags=0x00000001
-
-[1011sub2]
-ParameterName=Restore Communication Default Parameters
-ObjectType=0x07
-DataType=0x0007
-AccessType=rw
-PDOMapping=0
-ObjFlags=0x00000001
-
-[1011sub3]
-ParameterName=Restore Application Default Parameters
-ObjectType=0x07
-DataType=0x0007
-AccessType=rw
-PDOMapping=0
-ObjFlags=0x00000001
-
-[1011sub4]
-ParameterName=Restore Asset Data Default Parameters
-ObjectType=0x07
-DataType=0x0007
-AccessType=rw
-PDOMapping=0
-ObjFlags=0x00000001
 
 [1014]
 ParameterName=COB-ID EMCY
