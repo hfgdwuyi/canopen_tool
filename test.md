@@ -1,3 +1,59 @@
+2.5.1  Test case 1: Boot-up
+This section provides a detailed description of the automated testing guidelines for Boot-up testing. 
+Test case Boot-up is following this test program.
+Program 1:
+1.	Confirm the communication method between the PC and the test platform. Ethernet communication interface is EPSU PDM X31 connector; CANopen communication interface is EPSU PDM X32 connector.
+2.	Setting AC source 61812 output 230Vac, enable output.
+3.	Enable relay module channel 1 contact to set S1 system.
+4.	Enable relay module channel 4 (keep close) contact to set external reset operation. (system reset)
+5.	Waiting 10s, check whether the PDM and PSM communications are normal.
+6.	Clear the CAN log.
+7.	Wait for the Boot-up message.
+8.	Check if there are any EMCY messages.
+9.	Read the standard object:
+	- 0x1000 Device Type
+	- 0x100A Software Version
+	- 0x1018 Identity Object
+10.	Send NMT Start Remote Node
+11.	Check whether Heartbeat has entered Operational. The data is 0x05.
+12.	Check whether the PDO communication is normal.
+13.	Check the basic functions of the application.
+14.	Record the test results.
+15.	Repeat the test 1,000 times.
+Test passing conditions: 
+
+2.5.2  Test case 2: SW download
+This section provides a detailed description of the automated testing guidelines for SW download testing. 
+Test case SW download is following this test program.
+Program 2:
+1.	Confirm the communication method between the PC and the test platform. Ethernet communication interface is EPSU PDM X31 connector; CANopen communication interface is EPSU PDM X32 connector.
+2.	Setting AC source 61812 output 230Vac, enable output.
+3.	Enable relay module channel 1 contact to set S1 system.
+4.	Waiting 10s, check whether the PDM and PSM communications are normal. 
+5.	Clear the CAN log.
+6.	Build the firmware.
+7.	Calculate CRC32
+8.	Generate manifest.json: version, size, crc, hardware_id, signature.
+9.	Test the connection CAN of the master station.
+10.	Read the current version number of the DUT.
+11.	Send the "Enter Bootloader" command.
+12.	The DUT restarts to enter the Bootloader.
+13.	Wait for the Boot-up message from the Bootloader.
+14.	Read the Bootloader version and confirm that the entry was successful.
+15.	Write ImageSize, ImageCRC32, and ImageVersion.
+16.	Send Begin Download
+17.	Send firmware data using SDO Block Download
+18.	Send Verify Image
+19.	Read the status and confirm that the CRC/ signature is correct
+20.	Send Program Flash
+21.	Wait for the burning to complete
+22.	Send Activate and Reset
+23.	Wait for the Boot up of the Application
+24.	Read the new version number
+25.	Record the test results.
+26.	Repeat the test 1,000 times.
+Test passing conditions:
+
 2.5.3  Test case 3: Power on-off
 This section provides a detailed description of the automated testing guidelines for power on-off testing.
 Test case EPSU power on-off, Digital inputs and outputs, PDM 230Vac and 24Vdc are following this test program.
